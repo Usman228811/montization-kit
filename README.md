@@ -75,12 +75,12 @@ dependencyResolutionManagement {
 
 ## Mediation SDK
 
-If you are using any mediation version:
+### Standard SDK mediation
+
+If you are using a standard SDK mediation version:
 
 * `-adapter`
 * `-rc-adapter`
-* `-ng-adapter`
-* `-ng-rc-adapter`
 
 then add the following repositories in your `settings.gradle`:
 
@@ -93,6 +93,34 @@ dependencyResolutionManagement {
         maven {
             url = uri("https://repo.premiumads.net/artifactory/mobile-ads-sdk/")
         }
+
+        maven {
+            url = uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
+        }
+
+        maven {
+            url = uri("https://artifact.bytedance.com/repository/pangle/")
+        }
+    }
+}
+```
+
+### Next Gen SDK mediation
+
+If you are using a Next Gen SDK mediation version:
+
+* `-ng-adapter`
+* `-ng-rc-adapter`
+* `-ng-pl-adapter`
+* `-ng-pl-rc-adapter`
+
+then add the following repositories in your `settings.gradle` (do **not** add the `repo.premiumads.net` repository):
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+
+        maven { url = uri("https://www.jitpack.io") }
 
         maven {
             url = uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
