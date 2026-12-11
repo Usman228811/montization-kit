@@ -59,7 +59,7 @@ androidComponents {
 }
 
 group = "com.github.Usman228811"
-version = "4.0.15-rc-adapter"
+version = "4.0.16-rc-adapter"
 
 
 afterEvaluate {
@@ -69,7 +69,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.Usman228811"
                 artifactId = "MonetizeKit"
-                version = "4.0.15-rc-adapter"
+                version = "4.0.16-rc-adapter"
             }
         }
     }
@@ -124,6 +124,11 @@ dependencies {
     implementation("com.google.ads.mediation:facebook:6.22.0.1")
     implementation("com.google.ads.mediation:mintegral:17.2.21.0")
     implementation("com.google.ads.mediation:pangle:8.4.0.5.0")
-    implementation("net.premiumads.sdk:admob-adapter:2.2.6")
+    implementation("com.google.ads.mediation:bigo:6.2.0.2")
+    implementation("com.google.ads.mediation:fyber:8.5.1.0")
+
+    configurations.configureEach {
+        exclude(group = "com.google.android.libraries.ads.mobile.sdk", module = "ads-mobile-sdk")
+    }
 
 }
