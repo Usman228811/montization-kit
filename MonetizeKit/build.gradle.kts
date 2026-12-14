@@ -59,7 +59,7 @@ androidComponents {
 }
 
 group = "com.github.Usman228811"
-version = "4.0.16-meta"
+version = "4.0.17-meta"
 
 
 afterEvaluate {
@@ -69,7 +69,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.Usman228811"
                 artifactId = "MonetizeKit"
-                version = "4.0.16-meta"
+                version = "4.0.17-meta"
             }
         }
     }
@@ -115,7 +115,7 @@ dependencies {
 
     implementation("com.appsflyer:af-android-sdk:7.0.0")
     implementation("com.android.installreferrer:installreferrer:2.2")
-    implementation("com.google.ads.mediation:facebook:6.22.0.1")
+    implementation("com.google.ads.mediation:facebook:6.22.1.0")
 
     configurations.configureEach {
         exclude(group = "com.google.android.libraries.ads.mobile.sdk", module = "ads-mobile-sdk")
