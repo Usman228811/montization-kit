@@ -57,7 +57,7 @@ androidComponents {
 }
 
 group = "com.github.Usman228811"
-version = "1.0.21-ng-pl-rc-adapter"
+version = "1.0.22-ng-pl-rc-adapter"
 
 
 afterEvaluate {
@@ -67,7 +67,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.Usman228811"
                 artifactId = "MonetizeKit"
-                version = "1.0.21-ng-pl-rc-adapter"
+                version = "1.0.22-ng-pl-rc-adapter"
             }
         }
     }
@@ -116,12 +116,13 @@ dependencies {
     implementation("com.android.installreferrer:installreferrer:2.2")
 
     // mediation: meta, inmobi, liftoff(vungle), mintegral, pangle
-    implementation("com.google.ads.mediation:inmobi:11.5.1.0")
-    implementation("com.google.ads.mediation:vungle:7.8.0.0")
-    implementation("com.google.ads.mediation:facebook:6.22.0.1")
+    implementation("com.google.ads.mediation:inmobi:11.6.0.0")
+    implementation("com.google.ads.mediation:vungle:7.8.1.0")
+    implementation("com.google.ads.mediation:facebook:6.22.1.0")
     implementation("com.google.ads.mediation:mintegral:17.2.21.0")
-    implementation("com.google.ads.mediation:pangle:8.4.0.5.0")
-//    implementation("net.premiumads.sdk:admob-adapter:2.2.6")
+    implementation("com.google.ads.mediation:pangle:8.4.0.6.0")
+    implementation("com.google.ads.mediation:bigo:6.2.0.2")
+    implementation("com.google.ads.mediation:fyber:8.5.1.0")
     configurations.all {
         exclude(group = "com.google.android.gms", module = "play-services-ads-api")
     }
