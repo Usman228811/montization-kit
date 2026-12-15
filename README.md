@@ -170,7 +170,7 @@ These configs should be added to your `defaultRemoteConfigBuilder` in your App C
 - `IS_OPEN_AD_INSTANT`- Enable/disable instant App-Open-Ad.
 - `OPEN_AD_INSTANT_TIME`- Time window to show instant App-Open-Ad.
 - `OPEN_AD_ENABLE`- Enable/disable App-Open-Ad completely.
-- `DISABLE_ALL_ADS`- Kill switch: set to `true` in Remote Config to stop all ads (splash, inter, reward, app open, native, banner) without an app update. Default `false`.
+- `DISABLE_ALL_ADS`- Kill switch: set to `true` in Remote Config to stop all ads (splash, inter, reward, app open, native, banner, swipeable interstitial) without an app update. Default `false`.
 
 ```kotlin
 AdKit.init(
@@ -201,6 +201,9 @@ AdKit.init(
     ),
 	mapOfRewardIds = mapOf(
        "reward_id" to getString(com.plantcare.ai.plant.framework.R.string.chat_reward_id),
+    ),
+    mapOfSwipeableInterIds = mapOf( // optional, see Swipeable Interstitial Ads
+        "feed_swipeable" to "ca-app-pub-3940256099942544/3763914985",
     ),
     defaultRemoteConfigBuilder = {
 
@@ -1027,6 +1030,101 @@ AdKit.interHelper.preLoadInter(
 ---
 
 
+# Swipeable Interstitial Ads
+
+A full-screen ad that is a **page of your own swipe feed** (a `VerticalPager` / `HorizontalPager`, or a `ViewPager2`), for example between short videos or cards. It is not shown with `show()`: the SDK gives a view that the library puts on your ad page, and the user swipes past it like any other page.
+
+> Swipeable interstitials are a limited-access (beta) format: you need a swipeable interstitial ad unit, which your AdMob account manager can enable. Use it only in full-screen paging feeds; for continuously scrolling lists use native or banner ads.
+
+### Add the ad unit IDs
+```kotlin
+AdKit.init(
+    // ...
+    mapOfSwipeableInterIds = mapOf(
+        "feed_swipeable" to "ca-app-pub-3940256099942544/3763914985" // test ID
+    ),
+    // ...
+)
+```
+
+### Remote Config Values
+- `{$placementkey}_isAdEnable`
+- `{$placementkey}_isScreenHold` - `true` (default) accepts ads with a screen hold up to `maxScreenHold`; `false` turns screen holds off (same as `maxScreenHold` = `0`) without changing the maximum.
+- `{$placementkey}_maxScreenHold` - longest screen hold in seconds the app accepts (`0` = no hold). This is only a maximum: Google may serve an ad with a shorter hold or none. A hold lets more demand compete but the user can't swipe away during it.
+- `{$adIdKey}_loadNewAd` - when `true`, the next ad is loaded in the background as soon as an ad is shown. When `false` (default), the next ad page loads its ad only when the pager prepares that page.
+
+### How to add in defaultRemoteConfigBuilder
+```kotlin
+swipeableInterstitial("feed_swipeable") {
+  enable(true)
+  screenHold(true)
+  maxScreenHold(5)
+}
+```
+
+### Jetpack Compose Support
+Put `AdKitSwipeableInterstitialView` on the ad pages of your pager. When the ad reports a screen hold, lock swiping for that long once the pager has settled on the page (never start it mid-swipe):
+```kotlin
+val config = SwipeableInterConfig(placementKey = "feed_swipeable", adIdKey = "feed_swipeable")
+val pagerState = rememberPagerState { pageCount }
+val holdByPage = remember { mutableStateMapOf<Int, Int>() }
+var scrollLocked by remember { mutableStateOf(false) }
+
+// Have an ad ready before the user reaches the first ad page
+LaunchedEffect(Unit) { AdKit.swipeableInterHelper.preload(config) }
+
+val hold = holdByPage[pagerState.settledPage] ?: 0
+LaunchedEffect(pagerState.settledPage, hold) {
+    if (hold > 0) {
+        scrollLocked = true
+        try { delay(hold * 1000L) } finally { scrollLocked = false }
+    }
+}
+
+VerticalPager(
+    state = pagerState,
+    userScrollEnabled = !scrollLocked,
+    beyondViewportPageCount = 1 // the next ad page gets its ad before it is reached
+) { page ->
+    if (isAdPage(page)) {
+        AdKitSwipeableInterstitialView(
+            swipeableInterConfig = config,
+            adCallBack = object : AdCallBack {
+                override fun onAdFailed(reason: String) { /* skip / remove this ad page */ }
+                override fun onAdShow() {}
+                override fun onAdClick() {}
+            },
+            onAdReady = { holdSeconds -> holdByPage[page] = holdSeconds }
+        )
+    } else {
+        ContentPage(page)
+    }
+}
+```
+The ad is destroyed when its page leaves composition. After an ad is shown, the next one is loaded in the background only if `{$adIdKey}_loadNewAd` is `true`.
+
+### XML Support
+Use `AdKitSwipeableInterstitialViewXml` as the root of the ad page layout in your `ViewPager2` adapter:
+```kotlin
+// onBindViewHolder
+holder.adView.loadAd(activity, config, adCallBack) { holdSeconds ->
+    // lock viewPager2.isUserInputEnabled for holdSeconds once this page is selected
+}
+
+// onViewRecycled / screen destroyed
+holder.adView.destroyAd()
+```
+With `ViewPager2`, set `(viewPager.getChildAt(0) as RecyclerView).overScrollMode = View.OVER_SCROLL_NEVER` to avoid black flashes from video ads.
+
+### Preload
+```kotlin
+AdKit.swipeableInterHelper.preload(config) // loads one ad if none is ready
+AdKit.swipeableInterHelper.hasAd(config)   // true when an ad can be shown right away
+```
+
+---
+
+
 # Rewarded Ads
 
 ### Remote Config Values
@@ -1227,10 +1325,10 @@ You can change ad unit IDs from Firebase Remote Config without releasing an app 
 
 | Ad | Remote Config key | Example |
 |---|---|---|
-| Interstitial, Rewarded, Native, Banner | `{adIdKey}_adId` | `inter_common_adId`, `home_native_adId`, `home_banner_adId` |
+| Interstitial, Rewarded, Native, Banner, Swipeable Interstitial | `{adIdKey}_adId` | `inter_common_adId`, `home_native_adId`, `home_banner_adId` |
 | App Open | `OPEN_AD_ID` | `OPEN_AD_ID` |
 
-`{adIdKey}` is the same key you used in `mapOfInterIds`, `mapOfRewardIds`, `mapOfNativeIds` or `mapOfBannerIds`.
+`{adIdKey}` is the same key you used in `mapOfInterIds`, `mapOfRewardIds`, `mapOfNativeIds`, `mapOfBannerIds` or `mapOfSwipeableInterIds`.
 
 The value can be:
 - A single ID: `ca-app-pub-xxxxxxxx/1111111111`

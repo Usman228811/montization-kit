@@ -18,12 +18,23 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_swipeable_inter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Swipeable Interstitial Ads"
+        android:textAllCaps="false"
+        android:layout_marginTop="@dimen/_10sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_settings" />
+
     <io.monetize.kit.sdk.presentation.ui.native_ad.AdKitNativeAdViewXml
         android:id="@+id/adFrameNative"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_50sdp"
-        app:layout_constraintTop_toBottomOf="@+id/btn_settings" />
+        android:layout_marginTop="@dimen/_40sdp"
+        app:layout_constraintTop_toBottomOf="@+id/btn_swipeable_inter" />
 
     <io.monetize.kit.sdk.presentation.ui.banner.AdKitBannerAdViewXml
         android:id="@+id/adFrame"
