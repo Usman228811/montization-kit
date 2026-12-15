@@ -85,6 +85,7 @@ class RemoteConfigBuilder private constructor() {
         private const val SECTION_NATIVE = "NATIVE ADS"
         private const val SECTION_BANNER = "BANNER ADS"
         private const val SECTION_FULL_SCREEN = "INTERSTITIAL / REWARDED ADS"
+        private const val SECTION_SWIPEABLE = "SWIPEABLE INTERSTITIAL ADS"
 
         @Volatile
         private var instance: RemoteConfigBuilder? = null
@@ -164,6 +165,30 @@ class RemoteConfigBuilder private constructor() {
 
         fun instantReward(value: Boolean) {
             configMap["${placementKey}_isRewardInstant"] = value
+        }
+    }
+
+    fun swipeableInterstitial(placementKey: String, block: SwipeableInterConfigBuilder.() -> Unit) {
+        inSection(SECTION_SWIPEABLE) { SwipeableInterConfigBuilder(placementKey, configMap).apply(block) }
+    }
+
+    class SwipeableInterConfigBuilder(
+        private val placementKey: String,
+        private val configMap: MutableMap<String, Any>
+    ) {
+        fun enable(value: Boolean) {
+            configMap["${placementKey}_isAdEnable"] = value
+        }
+
+        // Longest screen hold (seconds) the app accepts; 0 = no hold
+        fun maxScreenHold(seconds: Int) {
+            configMap["${placementKey}_maxScreenHold"] = seconds.toLong()
+        }
+
+
+        // Whether ads with a screen hold are accepted at all; false = no hold, whatever maxScreenHold is
+        fun screenHold(value: Boolean) {
+            configMap["${placementKey}_isScreenHold"] = value
         }
     }
 
