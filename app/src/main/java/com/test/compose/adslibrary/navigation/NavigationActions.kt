@@ -31,4 +31,7 @@ class NavigationActions(private val navHostController: NavHostController) {
     val gotoFullNativeScreen: () -> Unit = {
         navHostController.navigate(AppRoute.FullNativeRoute.route)
     }
+    val gotoSwipeableInterScreen: () -> Unit = {
+        navHostController.navigate(AppRoute.SwipeableInterRoute.route)
+    }
 }

@@ -85,6 +85,9 @@ class AppClass : Application(), ActivityLifecycleCallbacks {
                 "large_anchored_banner" to "ca-app-pub-3940256099942544/9214589741",
                 "banner_common" to "ca-app-pub-3940256099942544/9214589741",
             ),
+            mapOfSwipeableInterIds = mapOf(
+                "swipeable_inter" to "ca-app-pub-3940256099942544/3763914985",
+            ),
             defaultRemoteConfigBuilder = {
 
                 bool("OPEN_AD_ENABLE", true)
@@ -93,6 +96,7 @@ class AppClass : Application(), ActivityLifecycleCallbacks {
                 bool("INTER_LOADING_ENABLE", true)
                 bool("SPLASH_INTER_LOADING_ENABLE", true)
                 bool("OPEN_AD_LOADING_ENABLE", true)
+                bool("swipeable_inter_loadNewAd", false)
                 long("OPEN_AD_INSTANT_TIME", 8)
                 long("INTER_INSTANT_TIME", 8)
                 long("splash_time", 16)
@@ -157,6 +161,13 @@ class AppClass : Application(), ActivityLifecycleCallbacks {
                 fullScreen("reward_ad") {
                     enable(true)
                     instantReward(true)
+                }
+
+                //Swipeable interstitial ads
+                swipeableInterstitial("swipeable_inter") {
+                    enable(true)
+                    screenHold(false)
+                    maxScreenHold(5)
                 }
 
                 //Banner Ads

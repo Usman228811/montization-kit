@@ -22,6 +22,7 @@ class SettingsXmlActivity : BaseXmlActivity() {
         binding.root.setupEdgeToEdge()
 
         binding.btnSettings.isVisible = false
+        binding.btnSwipeableInter.isVisible = false
 
         binding.adFrame.loadBanner(
             this,
