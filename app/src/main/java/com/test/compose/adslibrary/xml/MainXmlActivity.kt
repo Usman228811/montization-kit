@@ -20,6 +20,7 @@ import io.monetize.kit.sdk.core.utils.callbacks.AdCallBack
 import androidx.core.graphics.drawable.toDrawable
 import com.test.compose.adslibrary.ui.base.BaseXmlActivity
 import com.test.compose.adslibrary.ui.base.setupEdgeToEdge
+import com.test.compose.adslibrary.xml.swipeable.SwipeableInterXmlActivity
 import io.monetize.kit.sdk.presentation.ui.banner.AdKitBannerAdViewXml
 import io.monetize.kit.sdk.presentation.ui.native_ad.AdKitNativeAdViewXml
 
@@ -47,6 +48,10 @@ class MainXmlActivity : BaseXmlActivity() {
 
         binding.btnSettings.setOnClickListener {
             startActivity(Intent(this@MainXmlActivity, SettingsXmlActivity::class.java))
+        }
+
+        binding.btnSwipeableInter.setOnClickListener {
+            startActivity(Intent(this@MainXmlActivity, SwipeableInterXmlActivity::class.java))
         }
 
         binding.adFrameNative.loadNative(
