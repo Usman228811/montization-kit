@@ -53,6 +53,7 @@ fun MainScreen(
     gotoMainScreen2: () -> Unit,
     gotoInterAds: () -> Unit,
     gotoSwipeableInter: () -> Unit,
+    gotoPipAd: () -> Unit,
 ) {
 
     val activity = LocalActivity.current as Activity
@@ -158,6 +159,7 @@ fun MainScreen(
             MenuButton("Native Ads", gotoNativeAdsScreen)
             MenuButton("Interstitial Ads", gotoInterAds)
             MenuButton("Swipeable Interstitial Ads", gotoSwipeableInter)
+            MenuButton("Picture-in-Picture Ad", gotoPipAd)
             MenuButton("Subscription", gotoSubscription)
             MenuButton("Main Screen 2", gotoMainScreen2)
 
