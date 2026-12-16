@@ -19,6 +19,8 @@ import io.monetize.kit.sdk.ads.native_ad.AdsCustomLayoutHelper
 import io.monetize.kit.sdk.ads.native_ad.NativeIdManager
 import io.monetize.kit.sdk.ads.open.AdKitOpenAdManager
 import io.monetize.kit.sdk.ads.rewarded.AdKitRewardHelper
+import io.monetize.kit.sdk.ads.pip.AdKitPipAdHelper
+import io.monetize.kit.sdk.ads.pip.PipAdIdManager
 import io.monetize.kit.sdk.ads.rewarded.RewardAdIdManager
 import io.monetize.kit.sdk.ads.swipeable.AdKitSwipeableInterHelper
 import io.monetize.kit.sdk.ads.swipeable.SwipeableInterIdManager
@@ -187,6 +189,16 @@ object AdKit {
                 SwipeableInterIdManager.getInstance()
             }
 
+    val pipAdHelper: AdKitPipAdHelper
+            by lazy {
+                AdKitPipAdHelper.getInstance()
+            }
+
+    val pipAdIdManager: PipAdIdManager
+            by lazy {
+                PipAdIdManager.getInstance()
+            }
+
 
     fun init(
         isDebug: Boolean,
@@ -198,6 +210,7 @@ object AdKit {
         mapOfNativeIds: Map<String, Any>,
         mapOfBannerIds: Map<String, Any>,
         mapOfSwipeableInterIds: Map<String, Any> = emptyMap(),
+        mapOfPipAdIds: Map<String, Any> = emptyMap(),
         defaultRemoteConfigBuilder: RemoteConfigBuilder.() -> Unit,
         resetInterKeyForCommonAds: String? = null,
         postRevenueOnFireBase: Boolean = true,
@@ -236,6 +249,7 @@ object AdKit {
         nativeIdManager.setNativeIds(mapOfNativeIds)
         bannerIdManager.setBannerIds(mapOfBannerIds)
         swipeableInterIdManager.setSwipeableInterIds(mapOfSwipeableInterIds)
+        pipAdIdManager.setPipAdIds(mapOfPipAdIds)
 
 
         resetInterKeyForCommonAds?.let {

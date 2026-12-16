@@ -16,11 +16,14 @@ import com.test.compose.adslibrary.R
 import com.test.compose.adslibrary.databinding.ActivityMainXmlBinding
 import io.monetize.kit.sdk.core.utils.adtype.BannerControllerConfig
 import io.monetize.kit.sdk.core.utils.adtype.NativeControllerConfig
+import io.monetize.kit.sdk.core.utils.adtype.PipAdConfig
+import io.monetize.kit.sdk.core.utils.init.AdKit
 import io.monetize.kit.sdk.core.utils.callbacks.AdCallBack
 import androidx.core.graphics.drawable.toDrawable
 import com.test.compose.adslibrary.ui.base.BaseXmlActivity
 import com.test.compose.adslibrary.ui.base.setupEdgeToEdge
 import com.test.compose.adslibrary.xml.swipeable.SwipeableInterXmlActivity
+import io.monetize.kit.sdk.core.utils.adtype.PipAdScope
 import io.monetize.kit.sdk.presentation.ui.banner.AdKitBannerAdViewXml
 import io.monetize.kit.sdk.presentation.ui.native_ad.AdKitNativeAdViewXml
 
@@ -52,6 +55,31 @@ class MainXmlActivity : BaseXmlActivity() {
 
         binding.btnSwipeableInter.setOnClickListener {
             startActivity(Intent(this@MainXmlActivity, SwipeableInterXmlActivity::class.java))
+        }
+
+        // Picture-in-picture: floats over this screen (SCREEN scope), hidden automatically when it is destroyed
+        binding.btnPipAd.setOnClickListener {
+            if (AdKit.pipAdHelper.isShowing) {
+                AdKit.pipAdHelper.hide()
+                binding.btnPipAd.text = "Show Picture-in-Picture Ad"
+            } else {
+                AdKit.pipAdHelper.show(
+                    this@MainXmlActivity,
+                    PipAdConfig(placementKey = "pip_ad", scope = PipAdScope.APPLICATION),
+                    object : AdCallBack {
+                        override fun onAdFailed(reason: String) {
+                            binding.btnPipAd.text = "Show Picture-in-Picture Ad"
+                        }
+
+                        override fun onAdShow() {}
+
+                        override fun onAdClick() {}
+                    },
+                    // Hidden, or closed by the user with its X
+                    onAdHidden = { binding.btnPipAd.text = "Show Picture-in-Picture Ad" }
+                )
+                binding.btnPipAd.text = "Hide Picture-in-Picture Ad"
+            }
         }
 
         binding.adFrameNative.loadNative(

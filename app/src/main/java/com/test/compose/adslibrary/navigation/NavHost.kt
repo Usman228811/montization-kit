@@ -12,6 +12,7 @@ import com.test.compose.adslibrary.ui.nativead.FullNativeScreen
 import com.test.compose.adslibrary.ui.nativead.NativeAdsScreen
 import com.test.compose.adslibrary.ui.premium.SubscriptionScreen
 import com.test.compose.adslibrary.ui.splash.SplashScreen
+import com.test.compose.adslibrary.ui.pip.PipAdScreen
 import com.test.compose.adslibrary.ui.swipeable.SwipeableInterScreen
 
 @Composable
@@ -58,6 +59,9 @@ fun AppNavHost(
                 },
                 gotoSwipeableInter = {
                     navigationActions.gotoSwipeableInterScreen()
+                },
+                gotoPipAd = {
+                    navigationActions.gotoPipAdScreen()
                 })
         }
 
@@ -86,6 +90,9 @@ fun AppNavHost(
         }
         composable(AppRoute.SwipeableInterRoute.route) {
             SwipeableInterScreen()
+        }
+        composable(AppRoute.PipAdRoute.route) {
+            PipAdScreen()
         }
 
 
