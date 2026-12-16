@@ -10,6 +10,7 @@ import com.test.compose.adslibrary.navigation.AppRoute
 import io.monetize.kit.sdk.ads.open.OpenAdListener
 import io.monetize.kit.sdk.core.utils.adtype.BannerAdType
 import io.monetize.kit.sdk.core.utils.adtype.NativeAdType
+import io.monetize.kit.sdk.core.utils.adtype.PipAdPosition
 import io.monetize.kit.sdk.core.utils.init.AdKit
 import io.monetize.kit.sdk.data.impl.RevenueCatBuilder
 
@@ -89,6 +90,9 @@ class AppClass : Application(), ActivityLifecycleCallbacks {
             mapOfSwipeableInterIds = mapOf(
                 "swipeable_inter" to "ca-app-pub-3940256099942544/3763914985",
             ),
+            mapOfPipAdIds = mapOf(
+                "pip_ad" to "ca-app-pub-3940256099942544/9657123429",
+            ),
             defaultRemoteConfigBuilder = {
 
                 bool("OPEN_AD_ENABLE", true)
@@ -97,6 +101,7 @@ class AppClass : Application(), ActivityLifecycleCallbacks {
                 bool("INTER_LOADING_ENABLE", false)
                 bool("SPLASH_INTER_LOADING_ENABLE", true)
                 bool("OPEN_AD_LOADING_ENABLE", true)
+                bool("pip_ad_loadNewAd", false)
                 long("OPEN_AD_INSTANT_TIME", 8)
                 long("INTER_INSTANT_TIME", 8)
                 long("splash_time", 16)
@@ -168,6 +173,12 @@ class AppClass : Application(), ActivityLifecycleCallbacks {
                     enable(true)
                     screenHold(false)
                     maxScreenHold(5)
+                }
+
+                //Picture-in-picture ads
+                pictureInPicture("pip_ad") {
+                    enable(true)
+                    position(PipAdPosition.BOTTOM_LEFT) // set only to override PipAdConfig.position from Remote Config
                 }
 
                 //Banner Ads

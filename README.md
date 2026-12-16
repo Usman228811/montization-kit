@@ -170,7 +170,7 @@ These configs should be added to your `defaultRemoteConfigBuilder` in your App C
 - `IS_OPEN_AD_INSTANT`- Enable/disable instant App-Open-Ad.
 - `OPEN_AD_INSTANT_TIME`- Time window to show instant App-Open-Ad.
 - `OPEN_AD_ENABLE`- Enable/disable App-Open-Ad completely.
-- `DISABLE_ALL_ADS`- Kill switch: set to `true` in Remote Config to stop all ads (splash, inter, reward, app open, native, banner, swipeable interstitial) without an app update. Default `false`.
+- `DISABLE_ALL_ADS`- Kill switch: set to `true` in Remote Config to stop all ads (splash, inter, reward, app open, native, banner, swipeable interstitial, picture-in-picture) without an app update. Default `false`.
 
 ```kotlin
 AdKit.init(
@@ -204,6 +204,9 @@ AdKit.init(
     ),
     mapOfSwipeableInterIds = mapOf( // optional, see Swipeable Interstitial Ads
         "feed_swipeable" to "ca-app-pub-3940256099942544/3763914985",
+    ),
+    mapOfPipAdIds = mapOf( // optional, see Picture-in-Picture Ads
+        "article_pip" to "ca-app-pub-3940256099942544/9657123429",
     ),
     defaultRemoteConfigBuilder = {
 
@@ -1128,6 +1131,78 @@ AdKit.swipeableInterHelper.destroyReadyAds() // stops swipeable preloading and d
 ---
 
 
+# Picture-in-Picture Ads
+
+A small floating ad window that the SDK draws over your content (articles, feeds, gameplay). The user can drag it to another corner or close it with its X. Only one picture-in-picture ad is on screen at a time: showing a new one hides the one already showing.
+
+> Picture-in-picture is a beta format of the GMA Next-Gen SDK. Test with the ad unit `ca-app-pub-3940256099942544/9657123429`.
+>
+> The Preloading API has no picture-in-picture preloader, so this format is loaded directly (not through `AdKitPreloader`): use `preload()` or `{$adIdKey}_loadNewAd` to have an ad ready.
+
+### Add the ad unit IDs
+```kotlin
+AdKit.init(
+    // ...
+    mapOfPipAdIds = mapOf(
+        "article_pip" to "ca-app-pub-3940256099942544/9657123429" // test ID
+    ),
+    // ...
+)
+```
+
+### Remote Config Values
+- `{$placementkey}_isAdEnable`
+- `{$placementkey}_pipPosition` - optional corner override: `DEFAULT`, `BOTTOM_RIGHT`, `BOTTOM_LEFT`, `TOP_LEFT`, `TOP_RIGHT`. When missing or invalid, `PipAdConfig.position` is used. `DEFAULT` is bottom right the first time, then the corner the user last moved it to.
+- `{$adIdKey}_loadNewAd` - when `true`, the next ad is loaded in the background once the shown ad is hidden or closed. When `false` (default), `show()` loads an ad when none is ready.
+
+### How to add in defaultRemoteConfigBuilder
+```kotlin
+pictureInPicture("article_pip") {
+  enable(true)
+  // position(PipAdPosition.BOTTOM_LEFT) // only to override PipAdConfig.position from Remote Config
+}
+```
+
+### Scope
+`PipAdConfig(placementKey, adIdKey, position, scope)`:
+- `PipAdScope.SCREEN` (default) - the ad belongs to the screen it was shown on and is hidden when that screen is closed.
+- `PipAdScope.APPLICATION` - the ad stays while the user moves between screens, until `hide()` or the user closes it.
+
+### Jetpack Compose Support
+`AdKitPictureInPictureAd` shows the ad while it is in composition; it draws nothing itself. With `SCREEN` scope the ad is hidden when the composable leaves composition (e.g. the user navigates away):
+```kotlin
+val config = PipAdConfig(placementKey = "article_pip", position = PipAdPosition.BOTTOM_RIGHT)
+
+AdKitPictureInPictureAd(
+    pipAdConfig = config,
+    adCallBack = object : AdCallBack {
+        override fun onAdFailed(reason: String) {}
+        override fun onAdShow() {}
+        override fun onAdClick() {}
+    },
+    onAdHidden = { /* hidden, or closed by the user */ }
+)
+```
+
+### Show / hide anywhere (XML or Compose)
+```kotlin
+AdKit.pipAdHelper.show(activity, config, adCallBack) { /* onAdHidden */ }
+AdKit.pipAdHelper.hide()          // hide whatever picture-in-picture ad is showing
+AdKit.pipAdHelper.hide(config)    // hide only if it belongs to this placement
+AdKit.pipAdHelper.isShowing       // true while one is on screen
+```
+`show()` shows a ready ad right away, otherwise it loads one and shows it once loaded (unless `hide()` was called or the activity was closed first). With `SCREEN` scope the ad is also hidden when its activity is destroyed.
+
+### Preload
+```kotlin
+AdKit.pipAdHelper.preload(config) // loads one ad if none is ready
+AdKit.pipAdHelper.hasAd(config)   // true when an ad can be shown right away
+```
+Ready ads expire after 1 hour.
+
+---
+
+
 # Rewarded Ads
 
 ### Remote Config Values
@@ -1328,10 +1403,10 @@ You can change ad unit IDs from Firebase Remote Config without releasing an app 
 
 | Ad | Remote Config key | Example |
 |---|---|---|
-| Interstitial, Rewarded, Native, Banner, Swipeable Interstitial | `{adIdKey}_adId` | `inter_common_adId`, `home_native_adId`, `home_banner_adId` |
+| Interstitial, Rewarded, Native, Banner, Swipeable Interstitial, Picture-in-Picture | `{adIdKey}_adId` | `inter_common_adId`, `home_native_adId`, `home_banner_adId` |
 | App Open | `OPEN_AD_ID` | `OPEN_AD_ID` |
 
-`{adIdKey}` is the same key you used in `mapOfInterIds`, `mapOfRewardIds`, `mapOfNativeIds`, `mapOfBannerIds` or `mapOfSwipeableInterIds`.
+`{adIdKey}` is the same key you used in `mapOfInterIds`, `mapOfRewardIds`, `mapOfNativeIds`, `mapOfBannerIds`, `mapOfSwipeableInterIds` or `mapOfPipAdIds`.
 
 The value can be:
 - A single ID: `ca-app-pub-xxxxxxxx/1111111111`

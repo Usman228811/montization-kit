@@ -23,6 +23,7 @@ class SettingsXmlActivity : BaseXmlActivity() {
 
         binding.btnSettings.isVisible = false
         binding.btnSwipeableInter.isVisible = false
+        binding.btnPipAd.isVisible = false
 
         binding.adFrame.loadBanner(
             this,
