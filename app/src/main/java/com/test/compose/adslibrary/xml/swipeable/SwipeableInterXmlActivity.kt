@@ -59,7 +59,7 @@ class SwipeableInterXmlActivity : BaseXmlActivity() {
                 endHold()
                 return
             }
-            binding.tvHold.text = "Swipe in ${secondsLeft}s"
+            binding.tvHold.text = "⏳  Swipe in ${secondsLeft}s"
             secondsLeft--
             handler.postDelayed(this, 1000)
         }
@@ -167,7 +167,7 @@ class SwipeableInterXmlActivity : BaseXmlActivity() {
 
         fun bind(page: Int) {
             text.setBackgroundColor(pageColors[page % pageColors.size])
-            text.text = "Content page ${page + 1}\nswipe up"
+            text.text = "${page + 1}\nContent page\n\n👆  Swipe up"
         }
     }
 
