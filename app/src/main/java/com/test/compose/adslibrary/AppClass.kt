@@ -92,6 +92,9 @@ class AppClass : Application(), ActivityLifecycleCallbacks {
             mapOfPipAdIds = mapOf(
                 "pip_ad" to "ca-app-pub-3940256099942544/9657123429",
             ),
+            mapOfSqueezebackAdIds = mapOf(
+                "squeezeback_ad" to "ca-app-pub-3940256099942544/9983381271", // native test ID
+            ),
             defaultRemoteConfigBuilder = {
 
                 bool("OPEN_AD_ENABLE", true)
@@ -102,6 +105,7 @@ class AppClass : Application(), ActivityLifecycleCallbacks {
                 bool("OPEN_AD_LOADING_ENABLE", true)
                 bool("swipeable_inter_loadNewAd", false)
                 bool("pip_ad_loadNewAd", false)
+                bool("squeezeback_ad_loadNewAd", false)
                 long("OPEN_AD_INSTANT_TIME", 8)
                 long("INTER_INSTANT_TIME", 8)
                 long("splash_time", 16)
@@ -181,6 +185,11 @@ class AppClass : Application(), ActivityLifecycleCallbacks {
                     position(PipAdPosition.BOTTOM_LEFT) // set only to override PipAdConfig.position from Remote Config
                 }
 
+                //Squeezeback ads
+                squeezeback("squeezeback_ad") {
+                    enable(true)
+                }
+
                 //Banner Ads
 
                 banner(placementKey = "exit_banner") {
@@ -251,11 +260,11 @@ class AppClass : Application(), ActivityLifecycleCallbacks {
 
                 AdKit.initializer.disableAds(false)
                 AdKit.analytics.showToast(false)
-                AdKit.nativeCustomLayoutHelper.setNativeCustomLayouts(
-                    largeNativeLayout = R.layout.large_native_layout_custom,
-                    smallNativeLayout = R.layout.small_native_layout_custom,
-                    smallNativeMediaViewLayout = R.layout.large_native_right_jazz_custom,
-                )
+//                AdKit.nativeCustomLayoutHelper.setNativeCustomLayouts(
+//                    largeNativeLayout = R.layout.large_native_layout_custom,
+//                    smallNativeLayout = R.layout.small_native_layout_custom,
+//                    smallNativeMediaViewLayout = R.layout.large_native_right_jazz_custom,
+//                )
 
                 AdKit.openAdManager.excludeNavigationRoutesFromOpenAd(
                     AppRoute.SplashRoute.route,

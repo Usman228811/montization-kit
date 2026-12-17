@@ -2,7 +2,10 @@ package com.test.compose.adslibrary.ui.swipeable
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -18,8 +21,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.monetize.kit.sdk.core.utils.adtype.SwipeableInterConfig
@@ -107,14 +113,15 @@ fun SwipeableInterScreen() {
 
         if (secondsLeft > 0) {
             Text(
-                text = "Swipe in ${secondsLeft}s",
+                text = "⏳  Swipe in ${secondsLeft}s",
                 color = Color.White,
                 fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(16.dp)
-                    .background(Color(0x99000000), RoundedCornerShape(12.dp))
-                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .background(Color(0x99000000), RoundedCornerShape(50))
+                    .padding(horizontal = 14.dp, vertical = 8.dp)
             )
         }
     }
@@ -122,18 +129,50 @@ fun SwipeableInterScreen() {
 
 @Composable
 private fun ContentPage(page: Int, adError: String?) {
+    val base = pageColors[page % pageColors.size]
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(pageColors[page % pageColors.size]),
+            .background(Brush.verticalGradient(listOf(base, base.copy(alpha = 0.8f).compositeOver(Color.Black)))),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = if (adError != null) "Ad page ${page + 1}\nno ad: $adError" else "Content page ${page + 1}\nswipe up",
-            color = Color.White,
-            fontSize = if (adError != null) 14.sp else 22.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(24.dp)
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(32.dp)
+        ) {
+            Text(
+                text = "${page + 1}",
+                color = Color.White.copy(alpha = 0.25f),
+                fontSize = 120.sp,
+                fontWeight = FontWeight.Black
+            )
+            Text(
+                text = if (adError != null) "Ad page" else "Content page",
+                color = Color.White,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = if (adError != null) "No ad: $adError" else "Every 4th page is an ad",
+                color = Color.White.copy(alpha = 0.75f),
+                fontSize = 14.sp,
+                textAlign = TextAlign.Center
+            )
+        }
+
+        if (adError == null) {
+            Text(
+                text = "👆  Swipe up",
+                color = Color.White.copy(alpha = 0.85f),
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 48.dp)
+                    .background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(50))
+                    .padding(horizontal = 18.dp, vertical = 10.dp)
+            )
+        }
     }
 }
