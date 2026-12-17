@@ -17,6 +17,7 @@ import com.test.compose.adslibrary.databinding.ActivityMainXmlBinding
 import io.monetize.kit.sdk.core.utils.adtype.BannerControllerConfig
 import io.monetize.kit.sdk.core.utils.adtype.NativeControllerConfig
 import io.monetize.kit.sdk.core.utils.adtype.PipAdConfig
+import io.monetize.kit.sdk.core.utils.adtype.SqueezebackAdConfig
 import io.monetize.kit.sdk.core.utils.init.AdKit
 import io.monetize.kit.sdk.core.utils.callbacks.AdCallBack
 import androidx.core.graphics.drawable.toDrawable
@@ -79,6 +80,31 @@ class MainXmlActivity : BaseXmlActivity() {
                     onAdHidden = { binding.btnPipAd.text = "Show Picture-in-Picture Ad" }
                 )
                 binding.btnPipAd.text = "Hide Picture-in-Picture Ad"
+            }
+        }
+
+        // Squeezeback: shrinks this screen's content and shows a native ad around it (SCREEN scope, portrait only)
+        binding.btnSqueezebackAd.setOnClickListener {
+            if (AdKit.squeezebackAdHelper.isShowing) {
+                AdKit.squeezebackAdHelper.hide()
+                binding.btnSqueezebackAd.text = "Show Squeezeback Ad"
+            } else {
+                AdKit.squeezebackAdHelper.show(
+                    this@MainXmlActivity,
+                    SqueezebackAdConfig(placementKey = "squeezeback_ad"),
+                    object : AdCallBack {
+                        override fun onAdFailed(reason: String) {
+                            binding.btnSqueezebackAd.text = "Show Squeezeback Ad"
+                        }
+
+                        override fun onAdShow() {}
+
+                        override fun onAdClick() {}
+                    },
+                    // Hidden, or closed by the user
+                    onAdHidden = { binding.btnSqueezebackAd.text = "Show Squeezeback Ad" }
+                )
+                binding.btnSqueezebackAd.text = "Hide Squeezeback Ad"
             }
         }
 

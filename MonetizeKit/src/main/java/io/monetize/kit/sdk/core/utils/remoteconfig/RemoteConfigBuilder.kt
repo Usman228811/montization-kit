@@ -92,6 +92,7 @@ class RemoteConfigBuilder private constructor() {
         private const val SECTION_FULL_SCREEN = "INTERSTITIAL / REWARDED ADS"
         private const val SECTION_SWIPEABLE = "SWIPEABLE INTERSTITIAL ADS"
         private const val SECTION_PIP = "PICTURE-IN-PICTURE ADS"
+        private const val SECTION_SQUEEZEBACK = "SQUEEZEBACK ADS"
 
         @Volatile
         private var instance: RemoteConfigBuilder? = null
@@ -213,6 +214,19 @@ class RemoteConfigBuilder private constructor() {
         // Corner the floating ad starts in; overrides PipAdConfig.position
         fun position(value: PipAdPosition) {
             configMap["${placementKey}_pipPosition"] = value.name
+        }
+    }
+
+    fun squeezeback(placementKey: String, block: SqueezebackAdConfigBuilder.() -> Unit) {
+        inSection(SECTION_SQUEEZEBACK) { SqueezebackAdConfigBuilder(placementKey, configMap).apply(block) }
+    }
+
+    class SqueezebackAdConfigBuilder(
+        private val placementKey: String,
+        private val configMap: MutableMap<String, Any>
+    ) {
+        fun enable(value: Boolean) {
+            configMap["${placementKey}_isAdEnable"] = value
         }
     }
 
