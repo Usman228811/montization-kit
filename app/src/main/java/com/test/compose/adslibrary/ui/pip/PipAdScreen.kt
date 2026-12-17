@@ -4,14 +4,14 @@ import android.app.Activity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,7 +19,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.test.compose.adslibrary.ui.common.DemoArticleCard
+import com.test.compose.adslibrary.ui.common.DemoCard
+import com.test.compose.adslibrary.ui.common.DemoColors
+import com.test.compose.adslibrary.ui.common.DemoPrimaryButton
+import com.test.compose.adslibrary.ui.common.DemoScreen
+import com.test.compose.adslibrary.ui.common.DemoSecondaryButton
+import com.test.compose.adslibrary.ui.common.DemoSectionTitle
+import com.test.compose.adslibrary.ui.common.DemoStatus
 import io.monetize.kit.sdk.core.utils.adtype.PipAdConfig
 import io.monetize.kit.sdk.core.utils.adtype.PipAdPosition
 import io.monetize.kit.sdk.core.utils.adtype.PipAdScope
@@ -37,6 +47,8 @@ private val appPipConfig = PipAdConfig(
     position = PipAdPosition.TOP_RIGHT,
     scope = PipAdScope.APPLICATION,
 )
+
+private val Purple = Color(0xFF9B51E0)
 
 @Composable
 fun PipAdScreen() {
@@ -71,39 +83,59 @@ fun PipAdScreen() {
         )
     }
 
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-        Text("Picture-in-Picture Ad", style = MaterialTheme.typography.titleLarge)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(vertical = 8.dp)
-        ) {
-            Button(onClick = {
-                status = "Loading..."
-                showOnThisScreen = true
-            }) { Text("Show on this screen") }
-            Button(onClick = {
-                showOnThisScreen = false
-                status = "Loading..."
-                AdKit.pipAdHelper.show(activity, appPipConfig, adCallBack) { status = "Hidden" }
-            }) { Text("Show in whole app") }
-            OutlinedButton(onClick = {
-                showOnThisScreen = false
-                AdKit.pipAdHelper.hide()
-                status = "Hidden"
-            }) { Text("Hide") }
+    DemoScreen(
+        title = "Picture-in-Picture",
+        subtitle = "A floating video ad over your content",
+        scrollable = false
+    ) {
+        DemoCard {
+            Column(Modifier.padding(16.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    DemoPrimaryButton("This screen", Modifier.weight(1f)) {
+                        status = "Loading..."
+                        showOnThisScreen = true
+                    }
+                    DemoPrimaryButton("Whole app", Modifier.weight(1f)) {
+                        showOnThisScreen = false
+                        status = "Loading..."
+                        AdKit.pipAdHelper.show(activity, appPipConfig, adCallBack) { status = "Hidden" }
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                DemoSecondaryButton("Hide", Modifier.fillMaxWidth()) {
+                    showOnThisScreen = false
+                    AdKit.pipAdHelper.hide()
+                    status = "Hidden"
+                }
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = "This screen: hidden when you leave. Whole app: stays across screens until hidden or closed.",
+                    fontSize = 12.sp,
+                    color = DemoColors.Muted,
+                    lineHeight = 16.sp
+                )
+                Spacer(Modifier.height(12.dp))
+                DemoStatus(status)
+            }
         }
-        Text(status, style = MaterialTheme.typography.bodyMedium)
+
+        Spacer(Modifier.height(24.dp))
+        DemoSectionTitle("Sample content")
 
         // Content for the floating ad to sit on top of
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.padding(top = 12.dp)
+            contentPadding = PaddingValues(bottom = 16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
         ) {
             items((1..30).toList()) { i ->
-                Text(
-                    "Paragraph $i. The picture-in-picture ad floats over content like articles, feeds or " +
+                DemoArticleCard(
+                    title = "Article $i",
+                    body = "The picture-in-picture ad floats over content like articles, feeds or " +
                             "gameplay. The user can drag it to another corner or close it.",
-                    style = MaterialTheme.typography.bodyLarge
+                    tint = Purple
                 )
             }
         }

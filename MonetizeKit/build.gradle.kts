@@ -56,7 +56,7 @@ androidComponents {
 }
 
 group = "com.github.Usman228811"
-version = "1.0.24-ng-pl-adapter"
+version = "1.0.25-ng-pl-adapter"
 
 afterEvaluate {
     publishing {
@@ -65,7 +65,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.Usman228811"
                 artifactId = "MonetizeKit"
-                version = "1.0.24-ng-pl-adapter"
+                version = "1.0.25-ng-pl-adapter"
             }
         }
     }
