@@ -22,6 +22,8 @@ import io.monetize.kit.sdk.ads.rewarded.AdKitRewardHelper
 import io.monetize.kit.sdk.ads.pip.AdKitPipAdHelper
 import io.monetize.kit.sdk.ads.pip.PipAdIdManager
 import io.monetize.kit.sdk.ads.rewarded.RewardAdIdManager
+import io.monetize.kit.sdk.ads.squeezeback.AdKitSqueezebackAdHelper
+import io.monetize.kit.sdk.ads.squeezeback.SqueezebackAdIdManager
 import io.monetize.kit.sdk.ads.swipeable.AdKitSwipeableInterHelper
 import io.monetize.kit.sdk.ads.swipeable.SwipeableInterIdManager
 import io.monetize.kit.sdk.core.utils.AdKitInternetController
@@ -199,6 +201,16 @@ object AdKit {
                 PipAdIdManager.getInstance()
             }
 
+    val squeezebackAdHelper: AdKitSqueezebackAdHelper
+            by lazy {
+                AdKitSqueezebackAdHelper.getInstance()
+            }
+
+    val squeezebackAdIdManager: SqueezebackAdIdManager
+            by lazy {
+                SqueezebackAdIdManager.getInstance()
+            }
+
 
     fun init(
         isDebug: Boolean,
@@ -211,6 +223,7 @@ object AdKit {
         mapOfBannerIds: Map<String, Any>,
         mapOfSwipeableInterIds: Map<String, Any> = emptyMap(),
         mapOfPipAdIds: Map<String, Any> = emptyMap(),
+        mapOfSqueezebackAdIds: Map<String, Any> = emptyMap(),
         defaultRemoteConfigBuilder: RemoteConfigBuilder.() -> Unit,
         resetInterKeyForCommonAds: String? = null,
         postRevenueOnFireBase: Boolean = true,
@@ -250,6 +263,7 @@ object AdKit {
         bannerIdManager.setBannerIds(mapOfBannerIds)
         swipeableInterIdManager.setSwipeableInterIds(mapOfSwipeableInterIds)
         pipAdIdManager.setPipAdIds(mapOfPipAdIds)
+        squeezebackAdIdManager.setSqueezebackAdIds(mapOfSqueezebackAdIds)
 
 
         resetInterKeyForCommonAds?.let {

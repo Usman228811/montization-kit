@@ -17,5 +17,6 @@ sealed class AppRoute(val route: String) {
     data object InterAdsRoute : AppRoute("InterAdsRoute")
     data object SwipeableInterRoute : AppRoute("SwipeableInterRoute")
     data object PipAdRoute : AppRoute("PipAdRoute")
+    data object SqueezebackAdRoute : AppRoute("SqueezebackAdRoute")
 
 }

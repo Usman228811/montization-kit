@@ -170,7 +170,7 @@ These configs should be added to your `defaultRemoteConfigBuilder` in your App C
 - `IS_OPEN_AD_INSTANT`- Enable/disable instant App-Open-Ad.
 - `OPEN_AD_INSTANT_TIME`- Time window to show instant App-Open-Ad.
 - `OPEN_AD_ENABLE`- Enable/disable App-Open-Ad completely.
-- `DISABLE_ALL_ADS`- Kill switch: set to `true` in Remote Config to stop all ads (splash, inter, reward, app open, native, banner, swipeable interstitial, picture-in-picture) without an app update. Default `false`.
+- `DISABLE_ALL_ADS`- Kill switch: set to `true` in Remote Config to stop all ads (splash, inter, reward, app open, native, banner, swipeable interstitial, picture-in-picture, squeezeback) without an app update. Default `false`.
 
 ```kotlin
 AdKit.init(
@@ -203,6 +203,9 @@ AdKit.init(
     ),
     mapOfPipAdIds = mapOf( // optional, see Picture-in-Picture Ads
         "article_pip" to "ca-app-pub-3940256099942544/9657123429",
+    ),
+    mapOfSqueezebackAdIds = mapOf( // optional, see Squeezeback Ads
+        "home_squeezeback" to "ca-app-pub-3940256099942544/9983381271",
     ),
     defaultRemoteConfigBuilder = {
 
@@ -1194,6 +1197,75 @@ Ready ads expire after 1 hour.
 ---
 
 
+# Squeezeback Ads
+
+The SDK shrinks your app content into a smaller view and shows a native ad in the space around it, so the user can keep using the app while the ad is visible. The user can close it with its X. Only one squeezeback ad is on screen at a time: showing a new one hides the one already showing.
+
+> Squeezeback is a beta format of the GMA Next-Gen SDK (1.7.0+) and uses a **native** ad unit. Test with `ca-app-pub-3940256099942544/9983381271`. It is **portrait only**: `show()` fails in landscape, and rotating to landscape hides the ad. A hidden or dismissed ad can't be shown again; the library destroys it.
+
+### Add the ad unit IDs
+```kotlin
+AdKit.init(
+    // ...
+    mapOfSqueezebackAdIds = mapOf(
+        "home_squeezeback" to "ca-app-pub-3940256099942544/9983381271" // native test ID
+    ),
+    // ...
+)
+```
+
+### Remote Config Values
+- `{$placementkey}_isAdEnable`
+- `{$adIdKey}_loadNewAd` - when `true`, the next ad is loaded in the background once the shown ad is hidden or closed. When `false` (default), `show()` loads an ad when none is ready.
+
+### How to add in defaultRemoteConfigBuilder
+```kotlin
+squeezeback("home_squeezeback") {
+  enable(true)
+}
+```
+
+### Config and scope
+`SqueezebackAdConfig(placementKey, adIdKey, fallbackBackgroundColor, scope)`:
+- `fallbackBackgroundColor` - color behind the shrunk app content and the ad (`null` = SDK default, dark gray).
+- `SqueezebackAdScope.SCREEN` (default) - the ad belongs to the screen it was shown on and is hidden when that screen is closed.
+- `SqueezebackAdScope.APPLICATION` - the ad stays while the user moves between screens (the SDK's own behaviour), until `hide()` or the user closes it.
+
+### Jetpack Compose Support
+`AdKitSqueezebackAd` shows the ad while it is in composition; it draws nothing itself. With `SCREEN` scope the ad is hidden when the composable leaves composition:
+```kotlin
+val config = SqueezebackAdConfig(placementKey = "home_squeezeback")
+
+AdKitSqueezebackAd(
+    squeezebackAdConfig = config,
+    adCallBack = object : AdCallBack {
+        override fun onAdFailed(reason: String) {}
+        override fun onAdShow() {}
+        override fun onAdClick() {}
+    },
+    onAdHidden = { /* hidden, or closed by the user */ }
+)
+```
+
+### Show / hide anywhere (XML or Compose)
+```kotlin
+AdKit.squeezebackAdHelper.show(activity, config, adCallBack) { /* onAdHidden */ }
+AdKit.squeezebackAdHelper.hide()          // hide whatever squeezeback ad is showing
+AdKit.squeezebackAdHelper.hide(config)    // hide only if it belongs to this placement
+AdKit.squeezebackAdHelper.isShowing       // true while one is on screen
+```
+`show()` shows a ready ad right away, otherwise it loads one and shows it once loaded (unless `hide()` was called, the activity was closed, or it is in landscape by then). While a placement is still waiting for its ad, more `show()` calls for it are ignored (no second request).
+
+### Preload
+```kotlin
+AdKit.squeezebackAdHelper.preload(config) // loads one ad if none is ready
+AdKit.squeezebackAdHelper.hasAd(config)   // true when an ad can be shown right away
+```
+Ready ads expire after 1 hour.
+
+---
+
+
 # Rewarded Ads
 
 ### Remote Config Values
@@ -1394,10 +1466,10 @@ You can change ad unit IDs from Firebase Remote Config without releasing an app 
 
 | Ad | Remote Config key | Example |
 |---|---|---|
-| Interstitial, Rewarded, Native, Banner, Swipeable Interstitial, Picture-in-Picture | `{adIdKey}_adId` | `inter_common_adId`, `home_native_adId`, `home_banner_adId` |
+| Interstitial, Rewarded, Native, Banner, Swipeable Interstitial, Picture-in-Picture, Squeezeback | `{adIdKey}_adId` | `inter_common_adId`, `home_native_adId`, `home_banner_adId` |
 | App Open | `OPEN_AD_ID` | `OPEN_AD_ID` |
 
-`{adIdKey}` is the same key you used in `mapOfInterIds`, `mapOfRewardIds`, `mapOfNativeIds`, `mapOfBannerIds`, `mapOfSwipeableInterIds` or `mapOfPipAdIds`.
+`{adIdKey}` is the same key you used in `mapOfInterIds`, `mapOfRewardIds`, `mapOfNativeIds`, `mapOfBannerIds`, `mapOfSwipeableInterIds`, `mapOfPipAdIds` or `mapOfSqueezebackAdIds`.
 
 The value can be:
 - A single ID: `ca-app-pub-xxxxxxxx/1111111111`
