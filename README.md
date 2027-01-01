@@ -30,7 +30,7 @@ dependencies {
 
 
     // Next Gen SDK
-    implementation("com.github.Usman228811:montization-kit:1.0.26-ng")
+    implementation("com.github.Usman228811:montization-kit:1.0.27-ng")
 
     // Next Gen SDK + Mediation
     implementation("com.github.Usman228811:montization-kit:1.0.26-ng-adapter")
