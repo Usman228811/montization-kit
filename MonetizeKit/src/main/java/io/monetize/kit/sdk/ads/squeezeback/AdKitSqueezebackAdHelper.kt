@@ -13,7 +13,6 @@ import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.squeezeback.SqueezebackAd
 import com.google.android.libraries.ads.mobile.sdk.squeezeback.SqueezebackAdEventCallback
-import com.google.android.libraries.ads.mobile.sdk.squeezeback.SqueezebackAdOptions
 import com.google.android.libraries.ads.mobile.sdk.squeezeback.SqueezebackAdRequest
 import io.monetize.kit.sdk.core.utils.adtype.SqueezebackAdConfig
 import io.monetize.kit.sdk.core.utils.adtype.SqueezebackAdScope
@@ -269,6 +268,9 @@ class AdKitSqueezebackAdHelper private constructor() {
         ad.adEventCallback = object : SqueezebackAdEventCallback {
             override fun onAdShown() {
                 Log.d(TAG, "${config.placementKey} shown")
+                mainHandler.post {
+                    if (showing?.ad === ad) addSqueezebackTextShade(activity, TAG)
+                }
             }
 
             override fun onAdImpression() {
@@ -312,12 +314,7 @@ class AdKitSqueezebackAdHelper private constructor() {
         showing = Showing(ad, config, adCallBack, onAdHidden, removeObserver)
         try {
             Log.d(TAG, "${config.placementKey} show (${config.scope})")
-            val color = config.fallbackBackgroundColor
-            if (color == null) {
-                ad.show(activity)
-            } else {
-                ad.show(activity, SqueezebackAdOptions.Builder().setFallbackBackgroundColor(color).build())
-            }
+            ad.show(activity)
         } catch (e: Exception) {
             finish(ad)
             adCallBack?.onAdFailed("${config.placementKey} could not be shown: ${e.message}")
