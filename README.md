@@ -30,7 +30,7 @@ dependencies {
 
 
     // Next Gen SDK
-    implementation("com.github.Usman228811:montization-kit:1.0.26-ng")
+    implementation("com.github.Usman228811:montization-kit:1.0.27-ng")
 
     // Next Gen SDK + Mediation
     implementation("com.github.Usman228811:montization-kit:1.0.26-ng-adapter")
@@ -42,7 +42,7 @@ dependencies {
     implementation("com.github.Usman228811:montization-kit:1.0.26-ng-rc-adapter")
 
     // Next Gen SDK + Preloading API (interstitial, rewarded, app open, swipeable interstitial)
-    implementation("com.github.Usman228811:montization-kit:1.0.26-ng-pl")
+    implementation("com.github.Usman228811:montization-kit:1.0.27-ng-pl")
 
     // Next Gen SDK + Preloading API + Mediation
     implementation("com.github.Usman228811:montization-kit:1.0.26-ng-pl-adapter")
