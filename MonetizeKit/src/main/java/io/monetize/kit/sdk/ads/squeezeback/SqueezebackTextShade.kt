@@ -11,8 +11,8 @@ import android.view.ViewGroup
 import androidx.core.view.children
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
 
-// 80% black, the strength the SDK uses itself
-private const val SHADE_COLOR = 0xCC000000.toInt()
+// 65% black: a bit lighter than the SDK's own shade (80%), white text stays readable even on white media
+private const val SHADE_COLOR = 0xA6000000.toInt()
 private const val FADE_DP = 24f
 
 private class TextShadeDrawable(val cardTop: Int, fadePx: Float) : ShapeDrawable(RectShape()) {
