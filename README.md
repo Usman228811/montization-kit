@@ -30,7 +30,7 @@ dependencies {
 
 
     // Next Gen SDK
-    implementation("com.github.Usman228811:montization-kit:1.0.26-ng")
+    implementation("com.github.Usman228811:montization-kit:1.0.27-ng")
 
     // Next Gen SDK + Mediation
     implementation("com.github.Usman228811:montization-kit:1.0.26-ng-adapter")
@@ -48,7 +48,7 @@ dependencies {
     implementation("com.github.Usman228811:montization-kit:1.0.26-ng-pl-adapter")
 
     // Next Gen SDK + Preloading API + RevenueCat Support
-    implementation("com.github.Usman228811:montization-kit:1.0.26-ng-pl-rc")
+    implementation("com.github.Usman228811:montization-kit:1.0.27-ng-pl-rc")
 
     // Next Gen SDK + Preloading API + RevenueCat + Mediation Adapters
     implementation("com.github.Usman228811:montization-kit:1.0.26-ng-pl-rc-adapter")
