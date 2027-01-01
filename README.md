@@ -30,7 +30,7 @@ dependencies {
 
 
     // Next Gen SDK
-    implementation("com.github.Usman228811:montization-kit:1.0.25-ng")
+    implementation("com.github.Usman228811:montization-kit:1.0.26-ng")
 
     // Next Gen SDK + Mediation
     implementation("com.github.Usman228811:montization-kit:1.0.25-ng-adapter")
@@ -42,7 +42,7 @@ dependencies {
     implementation("com.github.Usman228811:montization-kit:1.0.25-ng-rc-adapter")
 
     // Next Gen SDK + Preloading API (interstitial, rewarded, app open, swipeable interstitial)
-    implementation("com.github.Usman228811:montization-kit:1.0.25-ng-pl")
+    implementation("com.github.Usman228811:montization-kit:1.0.26-ng-pl")
 
     // Next Gen SDK + Preloading API + Mediation
     implementation("com.github.Usman228811:montization-kit:1.0.25-ng-pl-adapter")
@@ -1233,8 +1233,7 @@ squeezeback("home_squeezeback") {
 ```
 
 ### Config and scope
-`SqueezebackAdConfig(placementKey, adIdKey, fallbackBackgroundColor, scope)`:
-- `fallbackBackgroundColor` - color behind the shrunk app content and the ad (`null` = SDK default, dark gray).
+`SqueezebackAdConfig(placementKey, adIdKey, scope)`:
 - `SqueezebackAdScope.SCREEN` (default) - the ad belongs to the screen it was shown on and is hidden when that screen is closed.
 - `SqueezebackAdScope.APPLICATION` - the ad stays while the user moves between screens (the SDK's own behaviour), until `hide()` or the user closes it.
 
