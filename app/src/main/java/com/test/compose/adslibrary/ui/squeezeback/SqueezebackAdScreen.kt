@@ -42,7 +42,6 @@ private val screenSqueezebackConfig = SqueezebackAdConfig(placementKey = "squeez
 // Stays while the user moves between screens, until Hide or the user closes it
 private val appSqueezebackConfig = SqueezebackAdConfig(
     placementKey = "squeezeback_ad",
-    fallbackBackgroundColor = 0xFF263238.toInt(),
     scope = SqueezebackAdScope.APPLICATION,
 )
 
